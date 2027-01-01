@@ -21,3 +21,5 @@ The logo is a comb because फणी, the Marathi word for a comb, sounds like "
 ## Run it on your computer
 
 It's plain HTML, CSS and JavaScript, with nothing to install or build. Download the code and open `book/index.html` in a browser.
+
+The live site updates by itself when the `book` folder changes here.
