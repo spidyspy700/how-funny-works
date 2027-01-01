@@ -1,0 +1,8 @@
+# Only the book is shared. Everything else in this folder stays private.
+/*
+!/.gitignore
+!/README.md
+!/book/
+!/instagram/
+/instagram/*
+!/instagram/post.png

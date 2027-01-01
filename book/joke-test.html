@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Are these jokes funny?</title>
+<meta name="description" content="Read a few short jokes and say which ones made you laugh. It takes a few minutes.">
+<meta property="og:title" content="Are these jokes funny?">
+<meta property="og:description" content="Read a few short jokes and say which ones made you laugh. It takes a few minutes.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="only light">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -8.5 64 64' fill='%2342663b'%3E%3Cpath fill-rule='evenodd' d='M10 2H54Q62 2 62 10V41.5Q62 45 58.7 45T55 41.5L54.5 24H9.5L9 41.5Q8.6 45 5.3 45T2 41.5V10Q2 2 10 2ZM18.5 7.5C22 20.5 42 20.5 45.5 7.5A1.7 1.7 0 0 0 42.2 6.7C39.5 15 24.5 15 21.8 6.7A1.7 1.7 0 0 0 18.5 7.5Z'/%3E%3Cpath d='M14.0 22h4.4v20.8a2.2 2.2 0 0 1-4.4 0ZM21.9 22h4.4v20.8a2.2 2.2 0 0 1-4.4 0ZM29.8 22h4.4v20.8a2.2 2.2 0 0 1-4.4 0ZM37.7 22h4.4v20.8a2.2 2.2 0 0 1-4.4 0ZM45.6 22h4.4v20.8a2.2 2.2 0 0 1-4.4 0Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wdth,wght@75..125,400..800&family=Anek+Latin:wdth,wght@75..125,400..800&family=Kalam&display=swap">
+<style>
+/* The book's own look (index.html): one pale tint for each joke, one deeper shade of it, and raspberry only for punchlines. */
+:root{color-scheme:only light;--control:#fff;--text:#2f2b34;--rim:#a8a2ad;--punch:#b0245c;--sans:"Anek Latin","Anek Devanagari",system-ui,sans-serif;--voice:Kalam,"Anek Devanagari",cursive}
+.k0{--body:#e2f0df;--spine:#bbd7b5;--edge:#42663b;--turn:#34582c}
+.k1{--body:#dbf2e7;--spine:#acdac5;--edge:#276950;--turn:#125b42}
+.k2{--body:#d7f2f0;--spine:#a4dad6;--edge:#146865;--turn:#0e5956}
+.k3{--body:#d7f0f7;--spine:#a5d8e6;--edge:#136577;--turn:#0f5665}
+.k4{--body:#dceefd;--spine:#aed3f0;--edge:#2f6083;--turn:#1e5275}
+.k5{--body:#e3ebfe;--spine:#becdf3;--edge:#475987;--turn:#3a4b79}
+.k6{--body:#ebe8fd;--spine:#cec8f0;--edge:#5d5283;--turn:#4f4475}
+.k7{--body:#f3e6f8;--spine:#dec3e6;--edge:#6d4c77;--turn:#5f3e69}
+.k8{--body:#fae4f0;--spine:#e9c0d7;--edge:#794866;--turn:#6b3a58}
+.k9{--body:#fde4e7;--spine:#f0bfc6;--edge:#804751;--turn:#723943}
+.k10{--body:#fde5df;--spine:#f0c1b5;--edge:#804a3c;--turn:#723c2e}
+.k11{--body:#fae7d9;--spine:#eac6a9;--edge:#7b502a;--turn:#6c421a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--body);color:var(--text);font:400 18px/1.6 var(--sans);transition:background .4s}
+header{height:26px;background:var(--spine);transition:background .4s}
+.wrap{max-width:720px;margin:auto;padding-inline:20px}
+.teeth{list-style:none;display:flex;justify-content:space-between;gap:3px;height:58px;margin:0;padding:0}
+.teeth li{flex:0 1 22px;height:30px;border-radius:0 0 11px 11px;background:var(--spine);transition:height .3s,background .4s}
+.teeth .full{background:var(--edge)}.teeth .now{height:46px}
+main{padding-block:26px 48px}
+h1{margin:0 0 16px;font-size:clamp(36px,8vw,54px);font-weight:650;font-stretch:106%;line-height:1.06;letter-spacing:-.02em;color:var(--turn);text-wrap:balance}
+h1 span{display:inline-block}
+h1:focus,.count:focus{outline:0}
+p{margin:0 0 14px;max-width:58ch}
+[lang=mr]{line-height:1.7}
+.count{font-weight:600;color:var(--turn)}
+.joke{font-family:var(--voice);font-size:clamp(25px,5.6vw,34px);line-height:1.45;max-width:24em;margin:0 0 8px;text-wrap:pretty}
+.punch{color:var(--punch);min-height:2.9em;margin-bottom:20px}
+.ask{font-weight:600;margin-bottom:10px}
+button,.btn{font:500 18px/1.35 var(--sans);color:inherit;min-height:52px;padding:12px 20px;border:1px solid transparent;border-radius:10px;background:var(--control);cursor:pointer;text-align:left;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{border-color:var(--turn)}
+:focus-visible{outline:3px solid var(--turn);outline-offset:3px}
+.go,.go:hover{background:var(--edge);color:#fff}.go:hover{filter:brightness(1.14)}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px}
+.answers [aria-pressed=true]{border-color:var(--turn);box-shadow:inset 6px 0 var(--turn)}
+.pick{display:grid;gap:10px;max-width:420px;margin:22px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.back{background:none;padding-inline:4px;margin-top:18px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--turn);font-size:17px}.back:hover{border-color:transparent;color:var(--turn)}
+a{color:inherit;text-decoration-color:var(--turn);text-decoration-thickness:2px;text-underline-offset:4px}
+textarea{display:block;width:100%;height:150px;margin:0 0 14px;padding:12px 16px;border:1px solid var(--rim);border-radius:10px;background:var(--control);font:400 16px/1.5 var(--sans);color:inherit;resize:vertical}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body class="k0">
+<header></header>
+<div class="wrap"><ol class="teeth" id="teeth" aria-hidden="true"></ol></div>
+<main class="wrap" id="page"></main>
+<script>
+{
+/* The joke test. Friends rate the jokes that people meet first in the book, then send the result themselves.
+   Nothing leaves this page until they press the button. Each joke is [code, start, punchline]; never reuse a code.
+   No idea appears in both languages, or the second one would already be spoiled. Tests: tests/joke-test.test.js */
+const JOKES = [
+  ["e1", "At a wedding, an aunty asks me, \"So, when's your turn?\" I say, \"Almost everything is decided, aunty.", "Except who I'm marrying.\""],
+  ["e11", "My boss always lets me leave early.", "Yesterday I left at four in the morning."],
+  ["e3", "I told my manager I needed some space.", "He moved my desk to the car park."],
+  ["e4", "The whole family came to the station to see me off.", "They wanted to be sure that I went."],
+  ["e5", "I have one loyal fan.", "It has three speeds."],
+  ["e6", "My flatmate is very careful with the dishes.", "In two years he hasn't touched one."],
+  ["e7", "My uncle came to the wedding with a new suit, a nice gift and", "four empty lunch boxes."],
+  ["e8", "There's a pothole outside our building.", "Fishermen have started arriving at dawn."],
+  ["e9", "I finally told my manager exactly what I think of him.", "I was on mute."],
+  ["e10", "My father still holds my hand when we cross the road. He's very careful about traffic.", "I'm thirty-four."],
+  ["m1", "बिल आलं. सम्या म्हणाला, 'मी बघतो.'", "बघितलं, आणि माझ्याकडे दिलं."],
+  ["m2", "विकीचे हात पुण्यात सगळ्यांत स्वच्छ आहेत.", "बिल आलं, की तो धुवायला जातो."],
+  ["m3", "आमचे शेजारी फार दिलदार आहेत.", "स्वतःची गाणी अख्ख्या बिल्डिंगला ऐकवतात."],
+  ["m4", "अर्धं बिस्कीट खाल्लं. उरलेलं परत ठेवलं,", "म्हणजे 'पुडा कोणी संपवला?' हा प्रश्नच नको."],
+  ["m5", "दाद्याने जिममध्ये दहा किलो कमी केले.", "आधी वीसचा डंबेल उचलायचा, आता दहाचा."],
+  ["m6", "पिंट्या पार्टीला बरोबर आठ वाजता आला.", "पार्टी काल होती."],
+  ["m7", "मामा म्हणाले, 'मी फक्त चव बघतो.'", "चव बघून त्यांनी पातेलं घासायला टाकलं."],
+  ["m8", "पुण्यातली एक पाटी: 'पत्ता विचारल्यास सांगितला जाईल.", "बरोबर असेलच, असं नाही.'"],
+  ["m9", "गुरुजी: 'बंड्या, उद्या वडिलांना शाळेत घेऊन ये.'", "बंड्या: 'चालेल, गुरुजी. त्यांना कितवीत बसवायचं?'"],
+  ["m10", "परीक्षेचा निकाल उत्तम लागला.", "शेजाऱ्यांच्या मुलाचा."],
+];
+/* L laughed, S smiled, N nothing, X didn't get it */
+const KINDS = ["L", "S", "N", "X"];
+const UI = {
+  en: { n: (i, t) => `Joke ${i} of ${t}`, show: "Show the punchline", ask: "What happened?", a: ["I laughed", "I smiled", "Nothing", "I didn't get it"], back: "Back",
+    done: "Thank you. That's all of them.", send: "Now send your result to the person who gave you this link. The button opens WhatsApp, and you choose who gets it.", wa: "Send it on WhatsApp", copy: "Copy it instead", copied: "Copied", select: "Select the text below and copy it.", lab: "Your result", change: "Change an answer", again: "Start again",
+    book: 'Want to see how these jokes were built? <a href="https://how-funny-works.pages.dev" target="_blank" rel="noopener">The book is free.</a>' },
+  mr: { n: (i, t) => `विनोद ${i} / ${t}`.replace(/\d/g, (d) => "०१२३४५६७८९"[d]), show: "शेवट दाखव", ask: "काय झालं?", a: ["मोठ्याने हसू आलं", "थोडंसं हसू आलं", "काहीच वाटलं नाही", "विनोद कळला नाही"], back: "मागे जा",
+    done: "धन्यवाद. झाले सगळे विनोद.", send: "आता तुझं उत्तर, ज्याच्याकडून ही लिंक आली, त्या व्यक्तीला पाठव. बटण दाबलं की WhatsApp उघडेल. कोणाला पाठवायचं, ते तू निवड.", wa: "WhatsApp वर पाठव", copy: "त्याऐवजी कॉपी कर", copied: "कॉपी झालं", select: "खालचा मजकूर निवडून कॉपी कर.", lab: "तुझं उत्तर", change: "उत्तर बदल", again: "पुन्हा सुरुवात कर",
+    book: 'हे विनोद कसे तयार झाले, ते पाहायचंय? <a href="https://how-funny-works.pages.dev" target="_blank" rel="noopener">पुस्तक मोफत आहे.</a> (समजावणं इंग्रजीत आहे.)' },
+};
+const $ = (s) => document.querySelector(s), KEY = "funny-joke-test", page = $("#page");
+/* mode: both, en or mr. order: codes, shuffled, so that no joke always comes last, when people are tired. */
+const fresh = () => ({ mode: "", order: [], i: 0, open: false, ans: {} });
+let T = fresh();
+try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && UI[o.mode === "both" ? "en" : o.mode] && Array.isArray(o.order) && o.order.length && o.order.every((c) => JOKES.some((j) => j[0] === c)) && Number.isInteger(o.i) && o.i >= 0 && o.i <= o.order.length && o.ans && typeof o.ans === "object") T = { mode: o.mode, order: o.order, i: o.i, open: !!o.open, ans: Object.fromEntries(Object.entries(o.ans).filter(([c, v]) => o.order.includes(c) && KINDS.includes(v))) }; } catch {}
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(T)); } catch {} };
+const ui = () => UI[T.mode === "mr" ? "mr" : "en"], inMr = (c) => c[0] === "m", la = (mr) => (mr ? ' lang="mr"' : "");
+const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+/* What gets sent: a line for people, and a line of codes to add up. Always in the same order. */
+function result() {
+  const done = JOKES.map((j) => j[0]).filter((c) => T.ans[c]), n = (k) => done.filter((c) => T.ans[c] === k).length;
+  return `My result for the joke test (${done.length} jokes)\nLaughed: ${n("L")}\nSmiled: ${n("S")}\nNothing: ${n("N")}\nDidn't get it: ${n("X")}\n\nJT1 ${done.map((c) => c + T.ans[c]).join(" ")}`;
+}
+function draw(focus) {
+  const total = T.order.length, U = ui(), mr = T.mode === "mr"; let out;
+  document.body.className = "k" + (T.i % 12); document.documentElement.lang = mr ? "mr" : "en";
+  $("#teeth").innerHTML = (total ? T.order : JOKES).map((c, i) => `<li class="${total && T.ans[c] ? "full" : ""}${total && i === T.i ? " now" : ""}"></li>`).join("");
+  if (!total) out = `<h1 tabindex="-1">Are these jokes funny? <span>Be honest.</span></h1><p>You'll read some short jokes from a book that teaches people to be funny. After each one, say if you laughed, smiled, felt nothing or didn't get it.</p><p>You're testing the jokes. They aren't testing you. If a joke does nothing for you, say so, because the ones that fail will be replaced.</p>
+    <div class="pick"><button class="go" data-mode="both">English and Marathi, 20 jokes</button><button data-mode="en">Only English, 10 jokes</button><button data-mode="mr" lang="mr">फक्त मराठी, १० विनोद</button></div><p>You don't need an account, and nothing is sent until you send it.</p>`;
+  else if (T.i < total) {
+    const c = T.order[T.i], j = JOKES.find((x) => x[0] === c), L = la(inMr(c));
+    out = `<p class="count" tabindex="-1">${U.n(T.i + 1, total)}</p><p class="joke"${L}>${j[1]}</p>` + (T.open ? `<p class="joke punch" id="punch"${L} tabindex="-1">${j[2]}</p><p class="ask">${U.ask}</p><div class="answers">${KINDS.map((k, i) => `<button data-ans="${k}" aria-pressed="${T.ans[c] === k}">${U.a[i]}</button>`).join("")}</div>` : `<p class="joke punch"></p><button class="go" data-show>${U.show}</button>`) + `<div><button class="back" data-back>${U.back}</button></div>`;
+  } else out = `<h1 tabindex="-1">${U.done}</h1><p>${U.send}</p><div class="row"><a class="btn go" id="wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(result())}">${U.wa}</a><button data-copy>${U.copy}</button></div>
+    <label class="ask" for="res">${U.lab}</label><textarea id="res" readonly lang="en">${result()}</textarea><p>${U.book}</p><button class="back" data-back>${U.change}</button> <button class="back" data-again>${U.again}</button>`;
+  page.innerHTML = out; keep();
+  if (focus) { const e = page.querySelector(focus); if (e) e.focus({ preventScroll: true }); scrollTo(0, 0); }
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
+  if (d.mode) { T = { ...fresh(), mode: d.mode, order: shuffle(JOKES.map((j) => j[0]).filter((c) => d.mode === "both" || inMr(c) === (d.mode === "mr"))) }; return draw(".count"); }
+  if (d.show !== undefined) { T.open = true; return draw("#punch"); }
+  if (d.ans) { T.ans[T.order[T.i]] = d.ans; T.i++; T.open = !!T.ans[T.order[T.i]]; return draw(".count, h1"); }
+  if (d.back !== undefined) { if (T.i === 0) T = fresh(); else { T.i--; T.open = true; } return draw(".count, h1"); }
+  if (d.again !== undefined) { T = fresh(); return draw("h1"); }
+  if (d.copy !== undefined) { const ok = () => { b.textContent = ui().copied; }, no = () => { $("#res").focus(); $("#res").select(); b.textContent = ui().select; }; navigator.clipboard ? navigator.clipboard.writeText(result()).then(ok, no) : no(); }
+});
+draw();
+}
+</script>
+</body>
+</html>
