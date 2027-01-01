@@ -94,10 +94,10 @@ const KINDS = ["L", "S", "N", "X"];
 const UI = {
   en: { n: (i, t) => `Joke ${i} of ${t}`, show: "Show the punchline", ask: "What happened?", a: ["I laughed", "I smiled", "Nothing", "I didn't get it"], back: "Back",
     done: "Thank you. That's all of them.", send: "Now send your result to the person who gave you this link. The button opens WhatsApp, and you choose who gets it.", wa: "Send it on WhatsApp", copy: "Copy it instead", copied: "Copied", select: "Select the text below and copy it.", lab: "Your result", change: "Change an answer", again: "Start again",
-    book: 'Want to see how these jokes were built? <a href="https://how-funny-works.pages.dev" target="_blank" rel="noopener">The book is free.</a>' },
+    book: 'Want to see how these jokes were built? <a href="https://howfunnyworks.pages.dev" target="_blank" rel="noopener">The book is free.</a>' },
   mr: { n: (i, t) => `विनोद ${i} / ${t}`.replace(/\d/g, (d) => "०१२३४५६७८९"[d]), show: "शेवट दाखव", ask: "काय झालं?", a: ["मोठ्याने हसू आलं", "थोडंसं हसू आलं", "काहीच वाटलं नाही", "विनोद कळला नाही"], back: "मागे जा",
     done: "धन्यवाद. झाले सगळे विनोद.", send: "आता तुझं उत्तर, ज्याच्याकडून ही लिंक आली, त्या व्यक्तीला पाठव. बटण दाबलं की WhatsApp उघडेल. कोणाला पाठवायचं, ते तू निवड.", wa: "WhatsApp वर पाठव", copy: "त्याऐवजी कॉपी कर", copied: "कॉपी झालं", select: "खालचा मजकूर निवडून कॉपी कर.", lab: "तुझं उत्तर", change: "उत्तर बदल", again: "पुन्हा सुरुवात कर",
-    book: 'हे विनोद कसे तयार झाले, ते पाहायचंय? <a href="https://how-funny-works.pages.dev" target="_blank" rel="noopener">पुस्तक मोफत आहे.</a> (समजावणं इंग्रजीत आहे.)' },
+    book: 'हे विनोद कसे तयार झाले, ते पाहायचंय? <a href="https://howfunnyworks.pages.dev" target="_blank" rel="noopener">पुस्तक मोफत आहे.</a> (समजावणं इंग्रजीत आहे.)' },
 };
 const $ = (s) => document.querySelector(s), KEY = "funny-joke-test", page = $("#page");
 /* mode: both, en or mr. order: codes, shuffled, so that no joke always comes last, when people are tired. */

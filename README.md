@@ -2,7 +2,7 @@
 
 A free, interactive book that teaches you how to build a joke, in English and मराठी.
 
-**Read it here: [how-funny-works.pages.dev](https://how-funny-works.pages.dev)**
+**Read it here: [howfunnyworks.pages.dev](https://howfunnyworks.pages.dev)**
 
 <img src="instagram/post.png" width="380" alt="A family group chat. I've started telling jokes! Want to hear one? Baba, Kaka and Tai leave the group. Aai says: Yes, tell me beta. Then Aai leaves the group.">
 
